@@ -4,37 +4,49 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f4f6fb">
-  <title>Тренажёр ЕГЭ · Информатика</title>
+  <title>ИнфоЕГЭ · тренажёр Python</title>
   <link rel="stylesheet" href="style.css">
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
   <main class="app">
     <header class="top">
-      <div class="brand"><div class="logo">Е</div><div><div class="eyebrow">ТРЕНАЖЁР</div><h1>Информатика</h1></div></div>
-      <div class="streak" aria-label="Решено заданий"><span>✓</span><strong id="solved-count">0</strong></div>
+      <div class="brand"><div class="logo">Е</div><div><div class="eyebrow">ТРЕНАЖЁР ЕГЭ</div><h1>Информатика</h1></div></div>
+      <div class="solved"><span>✓</span><strong id="solved-count">0</strong><small>решено</small></div>
     </header>
 
     <section class="intro">
-      <div class="intro-copy"><div class="eyebrow">ЕГЭ · 2026</div><h2>Прокачай<br>результат</h2><p>Короткие задания, понятные разборы и практика каждый день.</p></div>
+      <div class="intro-copy"><div class="eyebrow">ПИШИ КОД · УЧИСЬ РЕШАТЬ</div><h2>Разбор,<br>практика,<br>результат.</h2><p>Сначала смотри пример, потом решай похожую задачу в редакторе Python.</p></div>
       <div class="orb" aria-hidden="true"><span>01</span><span>10</span><span>11</span></div>
     </section>
 
-    <section class="section-head"><div><div class="eyebrow">ПРАКТИКА</div><h2>Выбери тему</h2></div><button class="text-button" id="random-btn">Случайное ↗</button></section>
+    <section class="section-head"><div><div class="eyebrow">ВЫБЕРИ ТЕМУ</div><h2>Практика по темам</h2></div><button class="text-button" id="random-btn">Случайная ↗</button></section>
     <section class="topics" id="topics"></section>
 
-    <section class="task-card hidden" id="task-card">
-      <div class="task-meta"><span class="tag" id="task-topic"></span><button class="close-button" id="close-task" aria-label="Закрыть">×</button></div>
-      <div class="task-number" id="task-number"></div>
-      <div class="question" id="question"></div>
-      <label class="answer-label" for="answer-input">Твой ответ</label>
-      <div class="answer-row"><input id="answer-input" autocomplete="off" placeholder="Введи ответ"><button id="check-btn">Проверить</button></div>
-      <div class="feedback hidden" id="feedback"></div>
-      <div class="actions"><button class="secondary" id="hint-btn">Показать подсказку</button><button class="secondary hidden" id="solution-btn">Показать разбор</button></div>
-      <div class="hint hidden" id="hint"></div>
+    <section class="panel hidden" id="lesson-panel">
+      <div class="panel-meta"><span class="tag" id="lesson-tag"></span><button class="close-button" id="close-panel" aria-label="Закрыть">×</button></div>
+      <h2 id="lesson-title"></h2>
+      <p class="lesson-copy" id="lesson-copy"></p>
+      <div class="code-label">ПРИМЕР РЕШЕНИЯ</div>
+      <pre class="code-example" id="example-code"></pre>
+      <div class="lesson-explain" id="lesson-explain"></div>
+      <button class="primary wide" id="understood-btn">Понятно, к задаче →</button>
     </section>
 
-    <footer>Авторские тренировочные задания · Не являются материалами ФИПИ</footer>
+    <section class="panel practice hidden" id="practice-panel">
+      <div class="panel-meta"><span class="tag" id="practice-tag"></span><span class="random-label">НОВЫЕ ЧИСЛА</span></div>
+      <h2 id="practice-title"></h2>
+      <p class="question" id="practice-question"></p>
+      <button class="secondary hint-button" id="hint-btn">Подсказка: ключевые слова и план</button>
+      <div class="hint hidden" id="hint"></div>
+      <div class="editor-head"><div><div class="code-label">РЕДАКТОР PYTHON</div><div class="editor-subtitle">Напиши программу и нажми «Запустить»</div></div><span class="python-pill">Python</span></div>
+      <textarea id="code-input" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Редактор Python" placeholder="# Напиши решение здесь"></textarea>
+      <div class="run-row"><button class="primary" id="run-btn">▶ Запустить</button><button class="secondary" id="clear-btn">Очистить</button><span class="runtime-state" id="runtime-state">Python готовится</span></div>
+      <div class="output-wrap"><div class="code-label">РЕЗУЛЬТАТ</div><pre id="output" class="output">Первый запуск Python может занять несколько секунд.</pre></div>
+      <button class="secondary wide next-button" id="next-btn">Другая задача</button>
+    </section>
+
+    <footer>Авторские тренировочные задачи. Для тренировки навыков, не задания из сборника ФИПИ.</footer>
   </main>
   <script src="app.js"></script>
 </body>

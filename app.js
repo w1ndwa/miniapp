@@ -1,72 +1,157 @@
 const tg = window.Telegram?.WebApp;
 if (tg) { tg.ready(); tg.expand(); }
 
-const tasks = [
-  {id:"logic-02-01",number:2,topic:"Логические выражения",question:"Для какого наименьшего целого x из чисел 1, 2, 3, 4 выражение (x > 2) ИЛИ (x = 2) истинно?",answer:"2",hint:"Объединение условий означает: достаточно, чтобы выполнилось хотя бы одно из них.",explanation:"При x = 1 оба условия ложны. При x = 2 второе условие истинно, поэтому выражение истинно. Это наименьшее подходящее число."},
-  {id:"base-14-01",number:14,topic:"Системы счисления",question:"Переведи число 101101₂ в десятичную систему счисления.",answer:"45",hint:"Сложи степени двойки для единичных разрядов: 32 + 8 + 4 + 1.",explanation:"101101₂ = 1·32 + 0·16 + 1·8 + 1·4 + 0·2 + 1·1 = 45."},
-  {id:"algo-05-01",number:5,topic:"Алгоритмы и исполнители",question:"Начальное значение переменной S равно 3. Выполни команды по порядку: S := S + 4; S := 2 * S; S := S - 5. Какое значение получится?",answer:"9",hint:"Подставляй новое значение S после каждой команды.",explanation:"Сначала S = 3 + 4 = 7, затем S = 2·7 = 14, затем S = 14 − 5 = 9."},
-  {id:"encoding-04-01",number:4,topic:"Кодирование информации",question:"Каждый символ сообщения кодируется 8 битами. Сколько байт занимает сообщение из 15 символов, если все символы закодированы этим кодом?",answer:"15",hint:"В одном байте 8 бит.",explanation:"15 символов · 8 бит = 120 бит. 120 / 8 = 15 байт."},
-  {id:"count-08-01",number:8,topic:"Комбинаторика и подсчёт вариантов",question:"Сколько трёхзначных чисел можно составить из цифр 1, 2, 3, 4, если цифры не повторяются?",answer:"24",hint:"Для первой позиции есть 4 выбора, для второй — 3, для третьей — 2.",explanation:"Число вариантов равно 4·3·2 = 24."},
-  {id:"python-06-01",number:6,topic:"Программирование: трассировка",question:"Что напечатает Python-код?\n\ns = 0\nfor i in range(1, 4):\n    s += i\nprint(s)",answer:"6",hint:"range(1, 4) перебирает 1, 2 и 3. Найди их сумму.",explanation:"Цикл прибавляет к s значения 1, 2 и 3. Получается 0 + 1 + 2 + 3 = 6."},
-  {id:"number-theory-25-01",number:25,topic:"Обработка целых чисел",question:"Сколько натуральных чисел от 1 до 30 включительно делятся на 4?",answer:"7",hint:"Перечисли кратные 4: 4, 8, 12 и так далее, пока число не превысит 30.",explanation:"Кратные 4 в диапазоне: 4, 8, 12, 16, 20, 24, 28. Всего 7 чисел."},
-  {id:"strings-24-01",number:24,topic:"Анализ символьных строк",question:"В строке АББАБББА сколько букв Б?",answer:"5",hint:"Пройди строку слева направо и посчитай только буквы Б.",explanation:"В строке АББАБББА буква Б встречается пять раз."}
+const lessons = [
+  {
+    id:"logic", number:2, topic:"Логика и условия", title:"Считаем числа по условию",
+    copy:"Когда условие составное, проверяй его отдельно для каждого значения. В Python логическое И записывается как and, ИЛИ — как or.",
+    code:"left = 1\nright = 12\ncount = 0\n\nfor x in range(left, right + 1):\n    if x % 3 == 0 or x > 8:\n        count += 1\n\nprint(count)",
+    explain:"range(left, right + 1) включает правую границу. Для каждого x проверяется условие, а счётчик увеличивается только при True.",
+    hint:"Ключевые слова: перебрать все x, проверить условие, увеличить счётчик.\nПлан: count = 0 → цикл по диапазону → if → count += 1 → print(count).",
+    make(){const a=1+Math.floor(Math.random()*3), b=a+8+Math.floor(Math.random()*7), k=2+Math.floor(Math.random()*4), threshold=a+Math.floor((b-a)*.55);let ans=0;for(let x=a;x<=b;x++)if(x%k===0||x>threshold)ans++;return {question:`Сколько целых чисел x от ${a} до ${b} включительно удовлетворяют условию: x делится на ${k} ИЛИ x больше ${threshold}? Напиши программу, которая выводит количество.`,expected:String(ans),starter:"# Перебери значения и проверь условие\n",id:crypto.randomUUID()};}
+  },
+  {
+    id:"base", number:14, topic:"Системы счисления", title:"Переводим число из двоичной системы",
+    copy:"У Python есть функция int(строка, основание). Она переводит запись числа в указанной системе счисления в десятичное целое число.",
+    code:"binary = \"101101\"\nnumber = int(binary, 2)\nprint(number)",
+    explain:"int(binary, 2) читает строку как число в системе с основанием 2. Затем print выводит результат.",
+    hint:"Ключевые слова: строка с цифрами, основание системы, int.\nПлан: сохранить двоичную запись → вызвать int(запись, 2) → вывести результат.",
+    make(){const n=12+Math.floor(Math.random()*400), binary=n.toString(2);return {question:`Дана двоичная запись числа ${binary}. Напиши программу, которая переводит её в десятичную систему и выводит результат.`,expected:String(n),starter:"binary = \""+binary+"\"\n# Переведи binary в десятичное число\n",id:crypto.randomUUID()};}
+  },
+  {
+    id:"sequence", number:5, topic:"Алгоритмы и исполнители", title:"Выполняем команды по порядку",
+    copy:"Чтобы проследить алгоритм, перенеси каждую команду в код и выполняй её строго в указанном порядке.",
+    code:"s = 3\ns = s + 4\ns = 2 * s\ns = s - 5\nprint(s)",
+    explain:"После первой команды S равно 7, после второй — 14, после третьей — 9. Последняя строка выводит итог.",
+    hint:"Ключевые слова: начальное значение, выполнить команды по порядку, вывести итог.\nПлан: создать переменную → записать операции в той же последовательности → print переменной.",
+    make(){const start=1+Math.floor(Math.random()*9), add=2+Math.floor(Math.random()*8), mul=2+Math.floor(Math.random()*4), sub=1+Math.floor(Math.random()*12), expected=(start+add)*mul-sub;return {question:`Переменная s сначала равна ${start}. Затем выполни команды: s = s + ${add}; s = s * ${mul}; s = s - ${sub}. Напиши программу, которая выводит итоговое значение s.`,expected:String(expected),starter:`s = ${start}\n# Запиши команды по порядку\n`,id:crypto.randomUUID()};}
+  },
+  {
+    id:"encoding", number:4, topic:"Кодирование информации", title:"Считаем информационный объём",
+    copy:"Если каждый символ занимает одинаковое число бит, общий объём равен числу символов, умноженному на бит на символ. Чтобы получить байты, раздели число бит на 8.",
+    code:"symbols = 15\nbits_per_symbol = 8\nbytes = symbols * bits_per_symbol // 8\nprint(bytes)",
+    explain:"Сначала считаем биты, затем делим на 8. Оператор // выполняет целочисленное деление.",
+    hint:"Ключевые слова: символы, бит на символ, 8 бит в байте.\nПлан: symbols * bits_per_symbol → разделить на 8 → вывести байты.",
+    make(){const symbols=5+Math.floor(Math.random()*36), bits=[8,16,24][Math.floor(Math.random()*3)], expected=symbols*bits/8;return {question:`Сообщение содержит ${symbols} символов. На каждый символ отведено ${bits} бит. Сколько байт занимает сообщение? Напиши программу и выведи количество байт.`,expected:String(expected),starter:`symbols = ${symbols}\nbits_per_symbol = ${bits}\n# Вычисли количество байт\n`,id:crypto.randomUUID()};}
+  },
+  {
+    id:"counting", number:8, topic:"Комбинаторика", title:"Считаем варианты без повторов",
+    copy:"Если выбираем несколько разных элементов по очереди и повторять их нельзя, число вариантов получается умножением количества доступных выборов на каждом шаге.",
+    code:"digits = 4\npositions = 3\nways = 1\n\nfor i in range(positions):\n    ways *= digits - i\n\nprint(ways)",
+    explain:"Для первой позиции 4 выбора, для второй 3, для третьей 2. Цикл перемножает 4 · 3 · 2.",
+    hint:"Ключевые слова: порядок важен, без повторений, выбор на каждой позиции.\nПлан: ways = 1 → цикл по позициям → умножать на digits - i → вывести ways.",
+    make(){const digits=4+Math.floor(Math.random()*4), positions=2+Math.floor(Math.random()*Math.min(3,digits-1));let ways=1;for(let i=0;i<positions;i++)ways*=digits-i;return {question:`Есть ${digits} разных цифр. Сколько последовательностей длины ${positions} можно составить, если цифры не повторяются? Напиши программу, которая выводит число вариантов.`,expected:String(ways),starter:`digits = ${digits}\npositions = ${positions}\n# Посчитай число вариантов\n`,id:crypto.randomUUID()};}
+  },
+  {
+    id:"loops", number:6, topic:"Циклы и суммы", title:"Накапливаем сумму в цикле",
+    copy:"Для суммы значений в цикле заведи переменную с начальным значением 0. На каждой итерации прибавляй очередное значение.",
+    code:"n = 6\ntotal = 0\nfor x in range(1, n + 1):\n    total += x\nprint(total)",
+    explain:"range(1, n + 1) проходит числа от 1 до n включительно. total сохраняет сумму всех пройденных чисел.",
+    hint:"Ключевые слова: сумма, от 1 до n включительно, накопитель.\nПлан: total = 0 → цикл for → total += x → print(total).",
+    make(){const n=5+Math.floor(Math.random()*21), expected=n*(n+1)/2;return {question:`Напиши программу, которая находит сумму всех целых чисел от 1 до ${n} включительно и выводит её. Используй цикл.`,expected:String(expected),starter:`n = ${n}\ntotal = 0\n# Добавь цикл и выведи total\n`,id:crypto.randomUUID()};}
+  },
+  {
+    id:"divisibility", number:25, topic:"Делимость чисел", title:"Считаем числа, кратные k",
+    copy:"Чтобы проверить, делится ли число на k, используй остаток от деления: n % k == 0. Перебирай диапазон и увеличивай счётчик для подходящих чисел.",
+    code:"limit = 30\nk = 4\ncount = 0\nfor n in range(1, limit + 1):\n    if n % k == 0:\n        count += 1\nprint(count)",
+    explain:"Условие n % k == 0 истинно для кратных k. Верхняя граница включается с помощью limit + 1.",
+    hint:"Ключевые слова: диапазон, остаток от деления, кратное, счётчик.\nПлан: count = 0 → цикл по числам → if n % k == 0 → count += 1 → print(count).",
+    make(){const limit=20+Math.floor(Math.random()*61), k=2+Math.floor(Math.random()*9), expected=Math.floor(limit/k);return {question:`Сколько натуральных чисел от 1 до ${limit} включительно делятся на ${k}? Напиши программу с циклом и выведи количество.`,expected:String(expected),starter:`limit = ${limit}\nk = ${k}\ncount = 0\n# Перебери числа и посчитай кратные\n`,id:crypto.randomUUID()};}
+  },
+  {
+    id:"strings", number:24, topic:"Строки и текст", title:"Считаем символы в строке",
+    copy:"Строка перебирается циклом for по одному символу. Сравни каждый символ с нужной буквой и увеличивай счётчик совпадений.",
+    code:"text = \"ABBAABBBA\"\nletter = \"B\"\ncount = 0\nfor char in text:\n    if char == letter:\n        count += 1\nprint(count)",
+    explain:"Цикл проходит всю строку. Счётчик растёт только тогда, когда текущий символ равен искомой букве.",
+    hint:"Ключевые слова: строка, каждый символ, совпадение, счётчик.\nПлан: count = 0 → for char in text → if char == letter → count += 1 → print(count).",
+    make(){const alphabet="АБВГД", target=alphabet[Math.floor(Math.random()*alphabet.length)], length=8+Math.floor(Math.random()*9);let text="", expected=0;for(let i=0;i<length;i++){const ch=Math.random()<.38?target:alphabet[Math.floor(Math.random()*alphabet.length)];text+=ch;if(ch===target)expected++;}return {question:`В строке ${text} посчитай, сколько раз встречается буква ${target}. Напиши программу, которая выводит количество.`,expected:String(expected),starter:`text = \"${text}\"\nletter = \"${target}\"\ncount = 0\n# Пройди по строке и посчитай совпадения\n`,id:crypto.randomUUID()};}
+  }
 ];
 
 const byId = id => document.getElementById(id);
-const storageKey = "ege-info-solved-v1";
+const storageKey = "infoege-python-solved-v2";
 let solved = new Set(JSON.parse(localStorage.getItem(storageKey) || "[]"));
-let current = null;
-const groups = [...new Map(tasks.map(t => [t.number, {number:t.number, topic:t.topic}])).values()].sort((a,b)=>a.number-b.number);
+let selected = null;
+let practice = null;
+let worker = null;
+let runTimer = null;
+let ready = false;
 byId("solved-count").textContent = solved.size;
 
 function renderTopics(){
-  byId("topics").innerHTML = groups.map(group => {
-    const count = tasks.filter(t=>t.number===group.number).length;
-    return `<button class="topic" data-number="${group.number}"><span class="num">${group.number}</span><strong>${group.topic}</strong><small>${count} задание</small></button>`;
-  }).join("");
-  document.querySelectorAll(".topic").forEach(button=>button.addEventListener("click",()=>openTask(Number(button.dataset.number))));
+  byId("topics").innerHTML = lessons.map(item => `<button class="topic" data-id="${item.id}"><span class="num">${item.number}</span><strong>${item.topic}</strong><small>Разбор + Python практика</small></button>`).join("");
+  document.querySelectorAll(".topic").forEach(button=>button.addEventListener("click",()=>openLesson(button.dataset.id)));
 }
 
-function openTask(number){
-  const pool = number ? tasks.filter(t=>t.number===number) : tasks;
-  current = pool[Math.floor(Math.random()*pool.length)];
-  byId("task-card").classList.remove("hidden");
-  byId("task-topic").textContent = current.topic;
-  byId("task-number").textContent = `Задание ${current.number}`;
-  byId("question").textContent = current.question;
-  byId("answer-input").value = "";
-  byId("feedback").className = "feedback hidden";
-  byId("hint").className = "hint hidden";
-  byId("hint").textContent = current.hint;
-  byId("solution-btn").classList.add("hidden");
-  byId("task-card").scrollIntoView({behavior:"smooth",block:"start"});
-  setTimeout(()=>byId("answer-input").focus(),250);
+function openLesson(id){
+  selected = lessons.find(item=>item.id===id);
+  byId("lesson-tag").textContent = `№ ${selected.number} · ${selected.topic}`;
+  byId("lesson-title").textContent = selected.title;
+  byId("lesson-copy").textContent = selected.copy;
+  byId("example-code").textContent = selected.code;
+  byId("lesson-explain").textContent = selected.explain;
+  byId("practice-panel").classList.add("hidden");
+  byId("lesson-panel").classList.remove("hidden");
+  byId("lesson-panel").scrollIntoView({behavior:"smooth",block:"start"});
 }
 
-function checkAnswer(){
-  if(!current) return;
-  const answer = byId("answer-input").value.trim().toLowerCase().replaceAll("ё","е").replace(/\s+/g,"");
-  const expected = current.answer.toLowerCase().replaceAll("ё","е").replace(/\s+/g,"");
-  const feedback = byId("feedback");
-  if(answer === expected){
-    solved.add(current.id);
-    localStorage.setItem(storageKey,JSON.stringify([...solved]));
-    byId("solved-count").textContent = solved.size;
-    feedback.textContent = "Верно! " + current.explanation;
-    feedback.className = "feedback good";
-    if(tg?.HapticFeedback) tg.HapticFeedback.notificationOccurred("success");
-  } else {
-    feedback.textContent = "Пока не совпало. Попробуй ещё раз или открой подсказку.";
-    feedback.className = "feedback bad";
-    byId("solution-btn").classList.remove("hidden");
-    if(tg?.HapticFeedback) tg.HapticFeedback.notificationOccurred("error");
-  }
+function openPractice(){
+  if(!selected)return;
+  practice = selected.make();
+  byId("practice-tag").textContent = `№ ${selected.number} · ${selected.topic}`;
+  byId("practice-title").textContent = "Твоя задача";
+  byId("practice-question").textContent = practice.question;
+  byId("hint").textContent = selected.hint;
+  byId("hint").classList.add("hidden");
+  byId("code-input").value = practice.starter;
+  byId("output").textContent = ready ? "Нажми «Запустить», чтобы проверить программу." : "Загружаю Python. Первый запуск может занять несколько секунд.";
+  byId("output").className = "output";
+  byId("lesson-panel").classList.add("hidden");
+  byId("practice-panel").classList.remove("hidden");
+  byId("practice-panel").scrollIntoView({behavior:"smooth",block:"start"});
 }
 
-byId("random-btn").addEventListener("click",()=>openTask());
-byId("check-btn").addEventListener("click",checkAnswer);
-byId("answer-input").addEventListener("keydown",event=>{if(event.key==="Enter")checkAnswer()});
+function makeWorker(){
+  if(worker)worker.terminate();
+  worker = new Worker("./python-worker.js");
+  worker.onmessage = event => {
+    const data=event.data;
+    if(data.type==="ready"){
+      ready=true;byId("runtime-state").textContent="Python готов";
+      if(byId("output").textContent.startsWith("Загружаю Python"))byId("output").textContent="Нажми «Запустить», чтобы проверить программу.";
+    }else if(data.type==="init-error"){
+      ready=false;byId("runtime-state").textContent="Python не загрузился";byId("output").textContent="Не удалось загрузить Python: "+data.error;byId("output").className="output bad";
+    }else if(data.type==="result"){
+      clearTimeout(runTimer);byId("run-btn").disabled=false;
+      const actual=(data.output||"").trim();
+      if(data.error){byId("output").textContent=data.error;byId("output").className="output bad";return;}
+      if(actual===practice.expected){
+        byId("output").textContent=`Верно! Вывод программы: ${actual}`;byId("output").className="output good";
+        solved.add(practice.id);localStorage.setItem(storageKey,JSON.stringify([...solved]));byId("solved-count").textContent=solved.size;
+        if(tg?.HapticFeedback)tg.HapticFeedback.notificationOccurred("success");
+      }else{
+        byId("output").textContent=`Программа вывела: ${actual||"(пустой вывод)"}\nПроверь условие и попробуй ещё раз.`;byId("output").className="output bad";
+        if(tg?.HapticFeedback)tg.HapticFeedback.notificationOccurred("error");
+      }
+    }
+  };
+  worker.onerror = event=>{byId("runtime-state").textContent="Ошибка запуска Python";byId("output").textContent=event.message||"Не удалось загрузить среду Python. Проверь интернет и перезагрузи Mini App.";byId("output").className="output bad";};
+}
+
+function runCode(){
+  if(!ready){byId("output").textContent="Python ещё загружается. Подожди немного и запусти снова.";return;}
+  byId("run-btn").disabled=true;byId("output").textContent="Выполняю…";byId("output").className="output";
+  worker.postMessage({code:byId("code-input").value});
+  runTimer=setTimeout(()=>{if(worker)worker.terminate();ready=false;byId("run-btn").disabled=false;byId("runtime-state").textContent="Перезапускаю Python";byId("output").textContent="Код выполнялся слишком долго и был остановлен. Убери бесконечный цикл и попробуй снова.";byId("output").className="output bad";makeWorker();},5000);
+}
+
+byId("random-btn").addEventListener("click",()=>openLesson(lessons[Math.floor(Math.random()*lessons.length)].id));
+byId("understood-btn").addEventListener("click",openPractice);
+byId("close-panel").addEventListener("click",()=>{byId("lesson-panel").classList.add("hidden");byId("practice-panel").classList.add("hidden")});
 byId("hint-btn").addEventListener("click",()=>byId("hint").classList.toggle("hidden"));
-byId("solution-btn").addEventListener("click",()=>{byId("feedback").textContent=`Ответ: ${current.answer}. ${current.explanation}`;byId("feedback").className="feedback"});
-byId("close-task").addEventListener("click",()=>byId("task-card").classList.add("hidden"));
+byId("run-btn").addEventListener("click",runCode);
+byId("clear-btn").addEventListener("click",()=>{byId("code-input").value="";byId("code-input").focus()});
+byId("next-btn").addEventListener("click",openPractice);
+byId("code-input").addEventListener("keydown",event=>{if(event.key==="Tab"){event.preventDefault();const input=event.currentTarget,start=input.selectionStart,end=input.selectionEnd;input.value=input.value.slice(0,start)+"    "+input.value.slice(end);input.selectionStart=input.selectionEnd=start+4;}});
 renderTopics();
+makeWorker();
