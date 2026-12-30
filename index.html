@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f6fb">
+  <title>Тренажёр ЕГЭ · Информатика</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div class="brand"><div class="logo">Е</div><div><div class="eyebrow">ТРЕНАЖЁР</div><h1>Информатика</h1></div></div>
+      <div class="streak" aria-label="Решено заданий"><span>✓</span><strong id="solved-count">0</strong></div>
+    </header>
+
+    <section class="intro">
+      <div class="intro-copy"><div class="eyebrow">ЕГЭ · 2026</div><h2>Прокачай<br>результат</h2><p>Короткие задания, понятные разборы и практика каждый день.</p></div>
+      <div class="orb" aria-hidden="true"><span>01</span><span>10</span><span>11</span></div>
+    </section>
+
+    <section class="section-head"><div><div class="eyebrow">ПРАКТИКА</div><h2>Выбери тему</h2></div><button class="text-button" id="random-btn">Случайное ↗</button></section>
+    <section class="topics" id="topics"></section>
+
+    <section class="task-card hidden" id="task-card">
+      <div class="task-meta"><span class="tag" id="task-topic"></span><button class="close-button" id="close-task" aria-label="Закрыть">×</button></div>
+      <div class="task-number" id="task-number"></div>
+      <div class="question" id="question"></div>
+      <label class="answer-label" for="answer-input">Твой ответ</label>
+      <div class="answer-row"><input id="answer-input" autocomplete="off" placeholder="Введи ответ"><button id="check-btn">Проверить</button></div>
+      <div class="feedback hidden" id="feedback"></div>
+      <div class="actions"><button class="secondary" id="hint-btn">Показать подсказку</button><button class="secondary hidden" id="solution-btn">Показать разбор</button></div>
+      <div class="hint hidden" id="hint"></div>
+    </section>
+
+    <footer>Авторские тренировочные задания · Не являются материалами ФИПИ</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
