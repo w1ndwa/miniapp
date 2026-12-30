@@ -84,6 +84,48 @@ const lessons = [
   }
 ];
 
+// Additional original variants. They follow the same skills while changing the
+// operation, condition, data, and required output instead of rewriting source tasks.
+const extraVariants = {
+  logic: () => {
+    const start=1+Math.floor(Math.random()*4), end=start+9+Math.floor(Math.random()*9), k=2+Math.floor(Math.random()*5), edge=start+Math.floor((end-start)/2);
+    let answer=0; for(let x=start;x<=end;x++) if(x%k===0 && x<edge) answer++;
+    return {question:`Сколько целых чисел x от ${start} до ${end} включительно одновременно делятся на ${k} и меньше ${edge}? Напиши программу и выведи количество.`,expected:String(answer),starter:"count = 0\n# Перебери диапазон и проверь оба условия\n",hint:"Ключевые слова: одновременно, И, остаток от деления, счётчик.\nПлан: цикл по диапазону → проверить оба условия через and → увеличить счётчик → вывести ответ.",hintBlocks:["Создать count = 0","Перебрать x от start до end включительно","Проверить x % k == 0 И x < edge","Увеличить count при True","Вывести count"],skeleton:"count = 0\nfor x in range(START, END + 1):\n    if x % K == 0 and x < EDGE:\n        count += 1\nprint(count)",id:crypto.randomUUID()};
+  },
+  base: () => {
+    const n=40+Math.floor(Math.random()*900), expected=n.toString(8);
+    return {question:`Переведи десятичное число ${n} в восьмеричную систему счисления. Напиши программу, которая выводит запись числа без префикса 0o.`,expected,starter:`n = ${n}\n# Переведи число в восьмеричную систему\n`,hint:"Ключевые слова: десятичное число, основание 8, строка результата.\nПлан: делить число на 8 с остатком или использовать подходящую функцию преобразования → вывести цифры в правильном порядке.",hintBlocks:["Сохранить исходное десятичное число","Получить его запись в системе с основанием 8","Убрать служебный префикс, если он есть","Вывести строку цифр"],skeleton:"n = NUMBER\nresult = oct(n)[2:]\nprint(result)",id:crypto.randomUUID()};
+  },
+  sequence: () => {
+    const start=1+Math.floor(Math.random()*8), rounds=2+Math.floor(Math.random()*5), add=1+Math.floor(Math.random()*6);let answer=start;for(let i=0;i<rounds;i++)answer=answer*2+add;
+    return {question:`Алгоритм задаёт s = ${start}. Затем ${rounds} раза выполняет команду s = 2 * s + ${add}. Напиши программу, которая выводит конечное значение s.`,expected:String(answer),starter:`s = ${start}\n# Повтори команду нужное число раз\n`,hint:"Ключевые слова: повторить несколько раз, цикл, обновлять s.\nПлан: задать s → цикл на нужное число повторов → выполнить формулу → вывести s.",hintBlocks:["Задать начальное значение s","Запустить цикл на указанное число повторов","Внутри цикла заменить s на 2 * s + add","Вывести итоговое s"],skeleton:"s = START\nfor i in range(ROUNDS):\n    s = 2 * s + ADD\nprint(s)",id:crypto.randomUUID()};
+  },
+  encoding: () => {
+    const symbols=3+Math.floor(Math.random()*34), bits=[5,7,9,12][Math.floor(Math.random()*4)], total=symbols*bits, answer=Math.ceil(total/8);
+    return {question:`Сообщение из ${symbols} символов кодируется по ${bits} бит на символ. Сколько целых байт нужно, чтобы сохранить всё сообщение? Если бит не хватает до полного байта, округли вверх.`,expected:String(answer),starter:`symbols = ${symbols}\nbits_per_symbol = ${bits}\n# Вычисли биты, затем округли байты вверх\n`,hint:"Ключевые слова: общий объём в битах, 8 бит в байте, округлить вверх.\nПлан: умножить символы на бит на символ → прибавить 7 и разделить на 8 целочисленно.",hintBlocks:["Найти общий объём: symbols * bits_per_symbol","Перевести биты в байты с округлением вверх","Использовать целочисленное деление","Вывести число байт"],skeleton:"total_bits = SYMBOLS * BITS\nbytes = (total_bits + 7) // 8\nprint(bytes)",id:crypto.randomUUID()};
+  },
+  counting: () => {
+    const digits=3+Math.floor(Math.random()*6), positions=2+Math.floor(Math.random()*4), answer=digits**positions;
+    return {question:`Для каждой позиции кода можно независимо выбрать одну из ${digits} цифр. Код состоит из ${positions} позиций, повторения разрешены. Сколько кодов существует? Напиши программу.`,expected:String(answer),starter:`digits = ${digits}\npositions = ${positions}\n# Посчитай число кодов с повторениями\n`,hint:"Ключевые слова: каждый выбор независимый, повторения разрешены.\nПлан: число вариантов на одной позиции возвести в степень, равную числу позиций.",hintBlocks:["Определить число вариантов для одной позиции","Определить количество позиций","Возвести число вариантов в степень positions","Вывести результат"],skeleton:"ways = DIGITS ** POSITIONS\nprint(ways)",id:crypto.randomUUID()};
+  },
+  loops: () => {
+    const n=4+Math.floor(Math.random()*12), answer=n*(n+1)*(2*n+1)/6;
+    return {question:`Найди сумму квадратов целых чисел от 1 до ${n} включительно. Напиши программу с циклом, которая выводит сумму.`,expected:String(answer),starter:`n = ${n}\ntotal = 0\n# В цикле прибавляй квадрат каждого числа\n`,hint:"Ключевые слова: квадрат числа, сумма, цикл от 1 до n.\nПлан: total = 0 → цикл → прибавлять x * x → вывести total.",hintBlocks:["Задать накопитель total = 0","Перебрать x от 1 до n включительно","Прибавить x * x к total","Вывести total"],skeleton:"total = 0\nfor x in range(1, N + 1):\n    total += x * x\nprint(total)",id:crypto.randomUUID()};
+  },
+  divisibility: () => {
+    const limit=30+Math.floor(Math.random()*71), k=2+Math.floor(Math.random()*5), m=k+1+Math.floor(Math.random()*5);let answer=0;for(let n=1;n<=limit;n++)if(n%k===0&&n%m!==0)answer++;
+    return {question:`Сколько натуральных чисел от 1 до ${limit} включительно делятся на ${k}, но не делятся на ${m}? Напиши программу с циклом.`,expected:String(answer),starter:`limit = ${limit}\nk = ${k}\nm = ${m}\ncount = 0\n# Проверь оба условия\n`,hint:"Ключевые слова: делится на k, не делится на m.\nПлан: остаток n % k равен 0, а n % m не равен 0; считай такие n.",hintBlocks:["Создать count = 0","Перебрать n от 1 до limit включительно","Проверить n % k == 0","Одновременно проверить n % m != 0","Увеличить count и вывести его"],skeleton:"count = 0\nfor n in range(1, LIMIT + 1):\n    if n % K == 0 and n % M != 0:\n        count += 1\nprint(count)",id:crypto.randomUUID()};
+  },
+  strings: () => {
+    const alphabet="АБВГДЕЖЗ", length=10+Math.floor(Math.random()*10);let text="", answer=0;for(let i=0;i<length;i++){const ch=alphabet[Math.floor(Math.random()*alphabet.length)];text+=ch;if("АЕЁИОУЫЭЮЯ".includes(ch))answer++;}
+    return {question:`В строке ${text} посчитай количество русских гласных букв. Напиши программу, которая выводит количество.`,expected:String(answer),starter:`text = "${text}"\nvowels = "АЕЁИОУЫЭЮЯ"\ncount = 0\n# Перебери символы и проверь, входит ли каждый в vowels\n`,hint:"Ключевые слова: каждый символ, множество гласных, принадлежность строке.\nПлан: цикл по символам → if char in vowels → count += 1 → вывести count.",hintBlocks:["Создать count = 0","Перебрать символы строки","Проверить, входит ли символ в строку vowels","Увеличить count при совпадении","Вывести count"],skeleton:"count = 0\nfor char in text:\n    if char in vowels:\n        count += 1\nprint(count)",id:crypto.randomUUID()};
+  }
+};
+for (const lesson of lessons) {
+  const originalMake = lesson.make.bind(lesson);
+  lesson.make = () => Math.random() < 0.5 ? originalMake() : extraVariants[lesson.id]();
+}
+
 const byId = id => document.getElementById(id);
 const storageKey = "infoege-python-solved-v2";
 const scoreKey = "infoege-python-stars-v1";
@@ -138,7 +180,7 @@ function openPractice(){
   byId("practice-tag").textContent = `№ ${selected.number} · ${selected.topic}`;
   byId("practice-title").textContent = "Твоя задача";
   byId("practice-question").textContent = practice.question;
-  byId("hint").textContent = selected.hint;
+  byId("hint").textContent = practice.hint || selected.hint;
   byId("hint").classList.add("hidden");
   byId("hint-btn").classList.remove("hidden");
   byId("hint2-btn").classList.add("hidden");
@@ -164,7 +206,7 @@ function useHint1(){
 
 function useHint2(){
   hintLevel=Math.max(hintLevel,2);
-  blockOrder=selected.hintBlocks.map((text,id)=>({id,text}));
+  blockOrder=(practice.hintBlocks || selected.hintBlocks).map((text,id)=>({id,text}));
   for(let i=blockOrder.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[blockOrder[i],blockOrder[j]]=[blockOrder[j],blockOrder[i]];}
   if(blockOrder.every((block,index)=>block.id===index)&&blockOrder.length>1)[blockOrder[0],blockOrder[1]]=[blockOrder[1],blockOrder[0]];
   byId("blocks-panel").classList.remove("hidden");
@@ -198,7 +240,7 @@ function checkBlocks(){
 
 function useHint3(){
   hintLevel=3;
-  byId("hint-skeleton").textContent=selected.skeleton;
+  byId("hint-skeleton").textContent=practice.skeleton || selected.skeleton;
   byId("skeleton-panel").classList.remove("hidden");
   byId("hint3-btn").classList.add("hidden");
 }
