@@ -1,29 +1,36 @@
-const PYODIDE_VERSION = "v314.0.8";
-const PYODIDE_INDEX = `https://cdn.jsdelivr.net/pyodide/${PYODIDE_VERSION}/full/`;
-let pyodide = null;
+const SKULPT_VERSION = "1.2.0";
+const SKULPT_BASE = `https://cdn.jsdelivr.net/npm/skulpt@${SKULPT_VERSION}/dist/`;
+let loaded = false;
 
-async function initialize() {
-  importScripts(`${PYODIDE_INDEX}pyodide.js`);
-  pyodide = await loadPyodide({ indexURL: PYODIDE_INDEX });
+try {
+  importScripts(`${SKULPT_BASE}skulpt.min.js`, `${SKULPT_BASE}skulpt-stdlib.js`);
+  loaded = true;
   self.postMessage({ type: "ready" });
+} catch (error) {
+  self.postMessage({ type: "init-error", error: error.message || String(error) });
 }
 
-initialize().catch(error => {
-  self.postMessage({ type: "init-error", error: error.message || String(error) });
-});
+function builtinRead(path) {
+  const file = Sk.builtinFiles?.files?.[path];
+  if (file === undefined) throw new Error(`Не найден модуль Python: ${path}`);
+  return file;
+}
 
 self.onmessage = async event => {
-  if (!pyodide) {
-    self.postMessage({ type: "result", error: "Среда Python ещё загружается. Попробуй снова через несколько секунд." });
+  if (!loaded) {
+    self.postMessage({ type: "result", error: "Интерпретатор Python ещё не загрузился. Перезагрузи приложение и попробуй снова." });
     return;
   }
   let output = "";
-  pyodide.setStdout({ batched: text => { output += text + "\n"; } });
-  pyodide.setStderr({ batched: text => { output += text + "\n"; } });
   try {
-    pyodide.runPython(event.data.code);
+    Sk.configure({
+      output: text => { output += text; },
+      read: builtinRead,
+      __future__: Sk.python3
+    });
+    await Sk.misceval.asyncToPromise(() => Sk.importMainWithBody("<stdin>", false, event.data.code, true));
     self.postMessage({ type: "result", output });
   } catch (error) {
-    self.postMessage({ type: "result", output, error: error.message || String(error) });
+    self.postMessage({ type: "result", output, error: error.toString() });
   }
 };
